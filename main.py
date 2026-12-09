@@ -119,8 +119,12 @@ def main():
         data = fh.read()
     out = solve(data)
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, case_id + ".out"), "w") as fh:
+    out_path = os.path.join(out_dir, case_id + ".out")
+    with open(out_path, "w") as fh:
         fh.write(out)
+    # The grader reads outputs as another user: make the file readable
+    # by everyone. (Never chmod the /output directory itself.)
+    os.chmod(out_path, 0o644)
 
 
 if __name__ == "__main__":
